@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --surface-tint: #fafaf9;
+  --tint: #eef2ff;
+  --border: #e5e7eb;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --accent: #60a5fa;
+  --optional-accent: #14b8a6;
+  --focus: #a5b4fc;
+  --heading: #0f172a;
+  --text: #334155;
+  --muted: #64748b;
+  --success: #10b981;
+  --ring: var(--focus);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0b1220;
+  --surface: #0f172a;
+  --surface-tint: #11182a;
+  --tint: #1e293b;
+  --border: #1f2937;
+  --primary: #818cf8;
+  --primary-hover: #a5b4fc;
+  --accent: #93c5fd;
+  --optional-accent: #22d3ee;
+  --focus: #3730a3;
+  --heading: #e5e7eb;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --success: #34d399;
+  --ring: var(--focus);
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-tint: var(--surface-tint);
+  --color-tint: var(--tint);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-optional-accent: var(--optional-accent);
+  --color-focus: var(--focus);
+  --color-heading: var(--heading);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-success: var(--success);
+  --ring: var(--ring);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-heading);
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
